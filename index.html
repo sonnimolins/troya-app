@@ -316,6 +316,52 @@ body::after { content:''; position:fixed; inset:0; background-image:url("data:im
   .phase-meta { grid-template-columns:1fr 1fr; }
   .week-sched { grid-template-columns:repeat(4,1fr); }
 }
+
+/* MAX WIDTH — se ve bien en iPad/desktop */
+@media (min-width:700px) {
+  .page:not(#page-plan) { max-width:680px; margin:0 auto; }
+  .bottom-nav { max-width:680px; left:50%; transform:translateX(-50%); border-left:1px solid var(--dark5); border-right:1px solid var(--dark5); }
+}
+
+/* START PLAN CARD */
+.start-plan-card { background:linear-gradient(135deg,rgba(200,169,110,0.08),rgba(200,169,110,0.03)); border:1px solid rgba(200,169,110,0.25); padding:20px 24px; margin:0 24px 24px; display:none; }
+.start-plan-card.visible { display:block; }
+.start-plan-card p { font-size:12px; color:var(--muted2); margin-bottom:14px; line-height:1.6; }
+.btn-start-plan { width:100%; padding:14px; background:transparent; border:1px solid var(--gold); color:var(--gold); font-family:'Bebas Neue',sans-serif; font-size:16px; letter-spacing:0.1em; cursor:pointer; transition:all 0.2s; }
+.btn-start-plan:hover { background:rgba(200,169,110,0.1); }
+
+/* UTILITY */
+.pt-0 { padding-top:0; }
+.input-sm { max-width:70px; }
+.clickable { cursor:pointer; }
+.sec-divider { height:1px; background:var(--dark4); margin-top:48px; }
+.spacer-sm { height:16px; }
+.chart-section-first { padding-top:24px; }
+
+/* WORKOUT COUNTER */
+.workout-counter { text-align:right; }
+.workout-counter-val { font-family:'Bebas Neue',sans-serif; font-size:28px; color:var(--gold); }
+.workout-counter-label { font-size:9px; color:var(--muted); text-transform:uppercase; letter-spacing:0.15em; }
+
+/* FINALIZAR BUTTON */
+.btn-finish { width:100%; padding:16px; background:var(--gold); color:var(--dark); border:none; font-family:'Bebas Neue',sans-serif; font-size:18px; letter-spacing:0.1em; cursor:pointer; transition:background 0.2s; }
+.btn-finish:hover { background:var(--gold2); }
+.btn-finish-wrap { padding:16px 24px; }
+
+/* PLAN INFO PANELS */
+.phase-info-panel { background:var(--dark3); padding:24px; }
+.phase-info-panel h3 { font-family:'Bebas Neue',sans-serif; font-size:28px; margin-bottom:16px; color:var(--gold2); }
+.phase-info-panel p { font-size:12px; color:var(--muted2); line-height:1.8; margin-bottom:12px; }
+.phase-info-panel p:last-child { margin-bottom:0; }
+
+/* SUPERSERIE COLOR LABELS */
+.ex-num-gold  { color:var(--gold); }
+.ex-num-blue  { color:var(--blue2); }
+.ex-num-ember { color:var(--ember2); }
+.ex-num-green { color:var(--green2); }
+
+/* WORKOUT LOG ROW */
+.log-entry-meta { display:flex; justify-content:space-between; align-items:center; margin-top:4px; }
 </style>
 </head>
 <body>
@@ -342,12 +388,18 @@ body::after { content:''; position:fixed; inset:0; background-image:url("data:im
     </div>
   </div>
 
-  <div class="today-section" style="padding-top:0">
+  <div id="start-plan-card" class="start-plan-card">
+    <div class="sec-label">¿Primera vez?</div>
+    <p>Marca hoy como el día 1 de tu plan. Así la app lleva el conteo de semanas automáticamente.</p>
+    <button class="btn-start-plan" onclick="startPlan()">INICIAR PLAN HOY →</button>
+  </div>
+
+  <div class="today-section pt-0">
     <div class="sec-label">Esta semana</div>
   </div>
   <div class="week-strip" id="week-strip"></div>
 
-  <div class="today-section" style="padding-top:0">
+  <div class="today-section pt-0">
     <div class="sec-label">Tu progreso</div>
   </div>
   <div class="stats-strip">
@@ -373,9 +425,9 @@ body::after { content:''; position:fixed; inset:0; background-image:url("data:im
       <div>
         <div class="workout-day-title" id="workout-title">MARTES<span>PECHO + TRÍCEPS</span></div>
       </div>
-      <div style="text-align:right">
-        <div style="font-family:'Bebas Neue',sans-serif;font-size:28px;color:var(--gold)" id="workout-check-count">0/6</div>
-        <div style="font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:0.15em">completados</div>
+      <div class="workout-counter">
+        <div class="workout-counter-val" id="workout-check-count">0/6</div>
+        <div class="workout-counter-label">completados</div>
       </div>
     </div>
     <div class="workout-progress-bar"><div class="workout-progress-fill" id="workout-progress-fill"></div></div>
@@ -393,8 +445,8 @@ body::after { content:''; position:fixed; inset:0; background-image:url("data:im
 
   <div class="exercises-container" id="exercises-container"></div>
 
-  <div style="padding:16px 24px">
-    <button onclick="finishWorkout()" style="width:100%;padding:16px;background:var(--gold);color:var(--dark);border:none;font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:0.1em;cursor:pointer;">FINALIZAR ENTRENO ✓</button>
+  <div class="btn-finish-wrap">
+    <button onclick="finishWorkout()" class="btn-finish">FINALIZAR ENTRENO ✓</button>
   </div>
 </div>
 
@@ -428,7 +480,7 @@ body::after { content:''; position:fixed; inset:0; background-image:url("data:im
     <button class="btn-save-metrics" onclick="saveMetrics()">GUARDAR MEDIDAS</button>
   </div>
 
-  <div class="chart-section" style="padding-top:24px">
+  <div class="chart-section chart-section-first">
     <div class="chart-container">
       <h3>PESO (kg)</h3>
       <div class="chart-canvas"><svg class="chart-svg" id="weight-chart" viewBox="0 0 400 160" preserveAspectRatio="none"></svg></div>
@@ -603,28 +655,35 @@ body::after { content:''; position:fixed; inset:0; background-image:url("data:im
         <button class="day-btn" onclick="showPlanDay('f3','mie',this)">Mié · Pull</button>
         <button class="day-btn" onclick="showPlanDay('f3','sab',this)">Sáb · Piernas</button>
       </div>
-      <div id="f3-info" class="day-panel active"><div style="background:var(--dark3);padding:24px"><h3 style="font-family:'Bebas Neue',sans-serif;font-size:28px;margin-bottom:16px;color:var(--gold2)">SUPERSERIES: EL CAMBIO</h3><p style="font-size:12px;color:var(--muted2);line-height:1.8;margin-bottom:12px">En fase 3 introduces las <strong style="color:var(--text)">superseries</strong>: dos ejercicios sin descanso entre ellos. Más intensidad, más quema de grasa, menos tiempo.</p><p style="font-size:12px;color:var(--muted2);line-height:1.8">Meta de la fase: <strong style="color:var(--gold2)">5 dominadas sin asistencia</strong>.</p></div><div class="day-note">⚡ <strong>Superserie:</strong> Ejercicio A → SIN DESCANSO → Ejercicio B → Descansa 75 seg → repite.</div></div>
+      <div id="f3-info" class="day-panel active">
+        <div class="phase-info-panel">
+          <h3>SUPERSERIES: EL CAMBIO</h3>
+          <p>En fase 3 introduces las <strong>superseries</strong>: dos ejercicios sin descanso. Más intensidad, más quema, menos tiempo.</p>
+          <p>Meta de la fase: <strong>5 dominadas sin asistencia</strong>.</p>
+        </div>
+        <div class="day-note">⚡ <strong>Superserie:</strong> Ejercicio A → SIN DESCANSO → Ejercicio B → Descansa 75 seg → repite.</div>
+      </div>
       <div id="f3-mar" class="day-panel"><table class="ex-table"><thead><tr><th></th><th>Ejercicio (A+B = Superserie)</th><th>Series×Reps</th><th>Peso</th><th>Descanso</th><th></th></tr></thead><tbody>
-        <tr><td class="ex-num-cell" style="color:var(--gold)">A1</td><td class="ex-name-cell"><div class="ex-name">Press banca barra — pesado</div><div class="ex-tip">SUPERSERIE con A2. Sin descanso entre A1 y A2.</div></td><td class="ex-sets-cell">4×8</td><td class="ex-weight-cell">+10% vs F2</td><td class="ex-rest-cell">75s tras A2</td><td></td></tr>
-        <tr><td class="ex-num-cell" style="color:var(--gold)">A2</td><td class="ex-name-cell"><div class="ex-name">Aperturas en banco plano</div><div class="ex-tip">Inmediatamente después del press.</div></td><td class="ex-sets-cell">4×12</td><td class="ex-weight-cell">Moderado</td><td class="ex-rest-cell">75 seg</td><td></td></tr>
-        <tr><td class="ex-num-cell" style="color:var(--blue2)">B1</td><td class="ex-name-cell"><div class="ex-name">Press inclinado barra</div><div class="ex-tip">SUPERSERIE con B2.</div></td><td class="ex-sets-cell">3×8</td><td class="ex-weight-cell">Moderado-alto</td><td class="ex-rest-cell">75s tras B2</td><td></td></tr>
-        <tr><td class="ex-num-cell" style="color:var(--blue2)">B2</td><td class="ex-name-cell"><div class="ex-name">Fondos en paralelas (lastradas si puedes)</div><div class="ex-tip">Si ya haces 15 fondos fácil, añade un disco entre las piernas.</div></td><td class="ex-sets-cell">3×10–12</td><td class="ex-weight-cell">+Lastre opcional</td><td class="ex-rest-cell">75 seg</td><td></td></tr>
-        <tr><td class="ex-num-cell" style="color:var(--ember2)">C1</td><td class="ex-name-cell"><div class="ex-name">Press cerrado barra (tríceps)</div><div class="ex-tip">SUPERSERIE con C2.</div></td><td class="ex-sets-cell">3×10</td><td class="ex-weight-cell">Moderado</td><td class="ex-rest-cell">60s tras C2</td><td></td></tr>
-        <tr><td class="ex-num-cell" style="color:var(--ember2)">C2</td><td class="ex-name-cell"><div class="ex-name">Extensión tríceps sobre cabeza</div><div class="ex-tip">Mancuerna con dos manos. Codos al frente, no abran.</div></td><td class="ex-sets-cell">3×12</td><td class="ex-weight-cell">10–14 kg</td><td class="ex-rest-cell">60 seg</td><td></td></tr>
+        <tr><td class="ex-num-cell ex-num-gold">A1</td><td class="ex-name-cell"><div class="ex-name">Press banca barra — pesado</div><div class="ex-tip">SUPERSERIE con A2. Sin descanso entre A1 y A2.</div></td><td class="ex-sets-cell">4×8</td><td class="ex-weight-cell">+10% vs F2</td><td class="ex-rest-cell">75s tras A2</td><td></td></tr>
+        <tr><td class="ex-num-cell ex-num-gold">A2</td><td class="ex-name-cell"><div class="ex-name">Aperturas en banco plano</div><div class="ex-tip">Inmediatamente después del press.</div></td><td class="ex-sets-cell">4×12</td><td class="ex-weight-cell">Moderado</td><td class="ex-rest-cell">75 seg</td><td></td></tr>
+        <tr><td class="ex-num-cell ex-num-blue">B1</td><td class="ex-name-cell"><div class="ex-name">Press inclinado barra</div><div class="ex-tip">SUPERSERIE con B2.</div></td><td class="ex-sets-cell">3×8</td><td class="ex-weight-cell">Moderado-alto</td><td class="ex-rest-cell">75s tras B2</td><td></td></tr>
+        <tr><td class="ex-num-cell ex-num-blue">B2</td><td class="ex-name-cell"><div class="ex-name">Fondos en paralelas (lastradas si puedes)</div><div class="ex-tip">Si ya haces 15 fondos fácil, añade un disco entre las piernas.</div></td><td class="ex-sets-cell">3×10–12</td><td class="ex-weight-cell">+Lastre opcional</td><td class="ex-rest-cell">75 seg</td><td></td></tr>
+        <tr><td class="ex-num-cell ex-num-ember">C1</td><td class="ex-name-cell"><div class="ex-name">Press cerrado barra (tríceps)</div><div class="ex-tip">SUPERSERIE con C2.</div></td><td class="ex-sets-cell">3×10</td><td class="ex-weight-cell">Moderado</td><td class="ex-rest-cell">60s tras C2</td><td></td></tr>
+        <tr><td class="ex-num-cell ex-num-ember">C2</td><td class="ex-name-cell"><div class="ex-name">Extensión tríceps sobre cabeza</div><div class="ex-tip">Mancuerna con dos manos. Codos al frente, no abran.</div></td><td class="ex-sets-cell">3×12</td><td class="ex-weight-cell">10–14 kg</td><td class="ex-rest-cell">60 seg</td><td></td></tr>
       </tbody></table></div>
       <div id="f3-mie" class="day-panel"><table class="ex-table"><thead><tr><th></th><th>Ejercicio</th><th>Series×Reps</th><th>Peso</th><th>Descanso</th><th></th></tr></thead><tbody>
         <tr><td class="ex-num-cell">A</td><td class="ex-name-cell"><div class="ex-name">Peso muerto convencional — fuerza pura</div><div class="ex-tip">No en superserie. Máxima concentración.</div></td><td class="ex-sets-cell">4×6</td><td class="ex-weight-cell">+15% vs F2</td><td class="ex-rest-cell">120 seg</td><td></td></tr>
-        <tr><td class="ex-num-cell" style="color:var(--gold)">B1</td><td class="ex-name-cell"><div class="ex-name">Dominadas sin asistencia (o mínima)</div><div class="ex-tip">El objetivo de esta fase. Si no puedes, dominadas negativas (solo la bajada).</div></td><td class="ex-sets-cell">4×máx</td><td class="ex-weight-cell">Peso corporal</td><td class="ex-rest-cell">90s tras B2</td><td></td></tr>
-        <tr><td class="ex-num-cell" style="color:var(--gold)">B2</td><td class="ex-name-cell"><div class="ex-name">Remo con barra (pesado)</div><div class="ex-tip">SUPERSERIE con B1.</div></td><td class="ex-sets-cell">4×8</td><td class="ex-weight-cell">+10% vs F2</td><td class="ex-rest-cell">90 seg</td><td></td></tr>
-        <tr><td class="ex-num-cell" style="color:var(--blue2)">C1</td><td class="ex-name-cell"><div class="ex-name">Jalón agarre estrecho (neutro)</div><div class="ex-tip">SUPERSERIE con C2.</div></td><td class="ex-sets-cell">3×10</td><td class="ex-weight-cell">Moderado-alto</td><td class="ex-rest-cell">60s tras C2</td><td></td></tr>
-        <tr><td class="ex-num-cell" style="color:var(--blue2)">C2</td><td class="ex-name-cell"><div class="ex-name">Curl bíceps con barra (21s)</div><div class="ex-tip">7 reps mitad inferior + 7 mitad superior + 7 completas.</div></td><td class="ex-sets-cell">3×21</td><td class="ex-weight-cell">Ligero-moderado</td><td class="ex-rest-cell">60 seg</td><td></td></tr>
+        <tr><td class="ex-num-cell ex-num-gold">B1</td><td class="ex-name-cell"><div class="ex-name">Dominadas sin asistencia (o mínima)</div><div class="ex-tip">El objetivo de esta fase. Si no puedes, dominadas negativas (solo la bajada).</div></td><td class="ex-sets-cell">4×máx</td><td class="ex-weight-cell">Peso corporal</td><td class="ex-rest-cell">90s tras B2</td><td></td></tr>
+        <tr><td class="ex-num-cell ex-num-gold">B2</td><td class="ex-name-cell"><div class="ex-name">Remo con barra (pesado)</div><div class="ex-tip">SUPERSERIE con B1.</div></td><td class="ex-sets-cell">4×8</td><td class="ex-weight-cell">+10% vs F2</td><td class="ex-rest-cell">90 seg</td><td></td></tr>
+        <tr><td class="ex-num-cell ex-num-blue">C1</td><td class="ex-name-cell"><div class="ex-name">Jalón agarre estrecho (neutro)</div><div class="ex-tip">SUPERSERIE con C2.</div></td><td class="ex-sets-cell">3×10</td><td class="ex-weight-cell">Moderado-alto</td><td class="ex-rest-cell">60s tras C2</td><td></td></tr>
+        <tr><td class="ex-num-cell ex-num-blue">C2</td><td class="ex-name-cell"><div class="ex-name">Curl bíceps con barra (21s)</div><div class="ex-tip">7 reps mitad inferior + 7 mitad superior + 7 completas.</div></td><td class="ex-sets-cell">3×21</td><td class="ex-weight-cell">Ligero-moderado</td><td class="ex-rest-cell">60 seg</td><td></td></tr>
       </tbody></table></div>
       <div id="f3-sab" class="day-panel"><table class="ex-table"><thead><tr><th></th><th>Ejercicio</th><th>Series×Reps</th><th>Peso</th><th>Descanso</th><th></th></tr></thead><tbody>
         <tr><td class="ex-num-cell">01</td><td class="ex-name-cell"><div class="ex-name">Sentadilla pesada (5 reps)</div><div class="ex-tip">Semanas de fuerza real. 5 reps pesadas.</div></td><td class="ex-sets-cell">5×5</td><td class="ex-weight-cell">+20% vs F2</td><td class="ex-rest-cell">150 seg</td><td></td></tr>
         <tr><td class="ex-num-cell">02</td><td class="ex-name-cell"><div class="ex-name">Peso muerto rumano barra (pesado)</div><div class="ex-tip">Más carga. Femoral completo.</div></td><td class="ex-sets-cell">4×8</td><td class="ex-weight-cell">+15% vs F2</td><td class="ex-rest-cell">90 seg</td><td></td></tr>
         <tr><td class="ex-num-cell">03</td><td class="ex-name-cell"><div class="ex-name">Sentadilla búlgara (pie trasero elevado)</div><div class="ex-tip">Una pierna. Pie trasero en banco. Construye equilibrio y glúteo.</div></td><td class="ex-sets-cell">3×10 c/u</td><td class="ex-weight-cell">10–16 kg c/u</td><td class="ex-rest-cell">90 seg</td><td></td></tr>
-        <tr><td class="ex-num-cell" style="color:var(--gold)">A1</td><td class="ex-name-cell"><div class="ex-name">Extensión cuádriceps en máquina</div><div class="ex-tip">SUPERSERIE con curl femoral.</div></td><td class="ex-sets-cell">3×15</td><td class="ex-weight-cell">Moderado</td><td class="ex-rest-cell">60s tras A2</td><td></td></tr>
-        <tr><td class="ex-num-cell" style="color:var(--gold)">A2</td><td class="ex-name-cell"><div class="ex-name">Curl femoral en máquina</div><div class="ex-tip">SUPERSERIE con extensión. Quad vs femoral back-to-back.</div></td><td class="ex-sets-cell">3×15</td><td class="ex-weight-cell">Moderado</td><td class="ex-rest-cell">60 seg</td><td></td></tr>
+        <tr><td class="ex-num-cell ex-num-gold">A1</td><td class="ex-name-cell"><div class="ex-name">Extensión cuádriceps en máquina</div><div class="ex-tip">SUPERSERIE con curl femoral.</div></td><td class="ex-sets-cell">3×15</td><td class="ex-weight-cell">Moderado</td><td class="ex-rest-cell">60s tras A2</td><td></td></tr>
+        <tr><td class="ex-num-cell ex-num-gold">A2</td><td class="ex-name-cell"><div class="ex-name">Curl femoral en máquina</div><div class="ex-tip">SUPERSERIE con extensión. Quad vs femoral back-to-back.</div></td><td class="ex-sets-cell">3×15</td><td class="ex-weight-cell">Moderado</td><td class="ex-rest-cell">60 seg</td><td></td></tr>
       </tbody></table></div>
     </div>
 
@@ -640,18 +699,25 @@ body::after { content:''; position:fixed; inset:0; background-image:url("data:im
         <button class="day-btn active" onclick="showPlanDay('f4','info',this)">Overview</button>
         <button class="day-btn" onclick="showPlanDay('f4','full',this)">Rutina completa</button>
       </div>
-      <div id="f4-info" class="day-panel active"><div style="background:var(--dark3);padding:24px"><h3 style="font-family:'Bebas Neue',sans-serif;font-size:28px;margin-bottom:16px;color:var(--gold2)">SEMANA 13–16: TODO O NADA</h3><p style="font-size:12px;color:var(--muted2);line-height:1.8;margin-bottom:12px">Introduces <strong style="color:var(--text)">tri-sets</strong> (tres ejercicios sin descanso). Cardio sube a 3× semana. Carbos bajan 15%.</p><p style="font-size:12px;color:var(--muted2);line-height:1.8"><strong style="color:var(--gold2)">Marcadores semana 16:</strong> 8–10 dominadas · Sentadilla barra+40kg · Peso muerto barra+60kg · 500m alberca sin parar.</p></div><div class="day-note">⚠️ <strong>Importante:</strong> Si sientes dolor articular (no agujetas), reduce el peso al 80% y sube reps. No te lesiones en la recta final.</div></div>
+      <div id="f4-info" class="day-panel active">
+        <div class="phase-info-panel">
+          <h3>SEMANA 13–16: TODO O NADA</h3>
+          <p>Introduces <strong>tri-sets</strong> (tres ejercicios sin descanso). Cardio sube a 3× semana. Carbos bajan 15%.</p>
+          <p><strong>Marcadores semana 16:</strong> 8–10 dominadas · Sentadilla barra+40kg · Peso muerto barra+60kg · 500m alberca sin parar.</p>
+        </div>
+        <div class="day-note">⚠️ <strong>Importante:</strong> Si sientes dolor articular (no agujetas), reduce el peso al 80% y sube reps. No te lesiones en la recta final.</div>
+      </div>
       <div id="f4-full" class="day-panel"><table class="ex-table"><thead><tr><th></th><th>Bloque (Tri-set = A1+A2+A3)</th><th>Formato</th><th>Intensidad</th><th>Descanso</th><th></th></tr></thead><tbody>
-        <tr><td class="ex-num-cell" style="color:var(--gold)">PUSH</td><td class="ex-name-cell"><div class="ex-name">A1: Press banca · A2: Press inclinado · A3: Aperturas</div><div class="ex-tip">Tri-set completo de pecho. Sin descanso entre los tres. 90 seg al final del tri-set.</div></td><td class="ex-sets-cell">4×8/10/12</td><td class="ex-weight-cell">Máximo tolerable</td><td class="ex-rest-cell">90 seg</td><td></td></tr>
-        <tr><td class="ex-num-cell" style="color:var(--blue2)">PULL</td><td class="ex-name-cell"><div class="ex-name">B1: Peso muerto (solo) · B2: Dominadas · B3: Remo barra</div><div class="ex-tip">Peso muerto NO en tri-set, va solo. B2+B3 son superserie.</div></td><td class="ex-sets-cell">4×5/4×máx/4×8</td><td class="ex-weight-cell">Máximo tolerable</td><td class="ex-rest-cell">90–120 seg</td><td></td></tr>
-        <tr><td class="ex-num-cell" style="color:var(--ember2)">LEGS</td><td class="ex-name-cell"><div class="ex-name">C1: Sentadilla pesada (solo) · C2: RDL barra · C3: Búlgara</div><div class="ex-tip">C1 solo (fuerza). C2+C3 como superserie.</div></td><td class="ex-sets-cell">5×5/4×8/3×10</td><td class="ex-weight-cell">Máximo tolerable</td><td class="ex-rest-cell">120–150 seg</td><td></td></tr>
-        <tr><td class="ex-num-cell" style="color:var(--green2)">CARDIO</td><td class="ex-name-cell"><div class="ex-name">Lun: Alberca HIIT 35 min · Mar: Caminata inclinada 20 min · Vie: HIIT caminadora 25 min</div><div class="ex-tip">Tres sesiones de cardio en fase 4. La combinación fuerza + cardio define el físico final.</div></td><td class="ex-sets-cell">3×/sem</td><td class="ex-weight-cell">Alta</td><td class="ex-rest-cell">—</td><td></td></tr>
+        <tr><td class="ex-num-cell ex-num-gold">PUSH</td><td class="ex-name-cell"><div class="ex-name">A1: Press banca · A2: Press inclinado · A3: Aperturas</div><div class="ex-tip">Tri-set completo de pecho. Sin descanso entre los tres. 90 seg al final del tri-set.</div></td><td class="ex-sets-cell">4×8/10/12</td><td class="ex-weight-cell">Máximo tolerable</td><td class="ex-rest-cell">90 seg</td><td></td></tr>
+        <tr><td class="ex-num-cell ex-num-blue">PULL</td><td class="ex-name-cell"><div class="ex-name">B1: Peso muerto (solo) · B2: Dominadas · B3: Remo barra</div><div class="ex-tip">Peso muerto NO en tri-set, va solo. B2+B3 son superserie.</div></td><td class="ex-sets-cell">4×5/4×máx/4×8</td><td class="ex-weight-cell">Máximo tolerable</td><td class="ex-rest-cell">90–120 seg</td><td></td></tr>
+        <tr><td class="ex-num-cell ex-num-ember">LEGS</td><td class="ex-name-cell"><div class="ex-name">C1: Sentadilla pesada (solo) · C2: RDL barra · C3: Búlgara</div><div class="ex-tip">C1 solo (fuerza). C2+C3 como superserie.</div></td><td class="ex-sets-cell">5×5/4×8/3×10</td><td class="ex-weight-cell">Máximo tolerable</td><td class="ex-rest-cell">120–150 seg</td><td></td></tr>
+        <tr><td class="ex-num-cell ex-num-green">CARDIO</td><td class="ex-name-cell"><div class="ex-name">Lun: Alberca HIIT 35 min · Mar: Caminata inclinada 20 min · Vie: HIIT caminadora 25 min</div><div class="ex-tip">Tres sesiones de cardio en fase 4. La combinación fuerza + cardio define el físico final.</div></td><td class="ex-sets-cell">3×/sem</td><td class="ex-weight-cell">Alta</td><td class="ex-rest-cell">—</td><td></td></tr>
       </tbody></table></div>
     </div>
   </div>
 
   <!-- CARDIO -->
-  <div class="div" style="margin-top:48px"></div>
+  <div class="sec-divider"></div>
   <div class="container">
     <div class="sec-header"><div class="sec-tag">Lunes · Alberca</div><div class="sec-title">CARDIO <span>PULMONAR</span></div></div>
     <div class="cardio-blocks">
@@ -663,7 +729,7 @@ body::after { content:''; position:fixed; inset:0; background-image:url("data:im
   </div>
 
   <!-- NUTRICIÓN -->
-  <div class="div" style="margin-top:48px"></div>
+  <div class="sec-divider"></div>
   <div class="container">
     <div class="sec-header"><div class="sec-tag">Combustible</div><div class="sec-title">COME PARA <span>CONSTRUIR</span></div></div>
     <div class="nutrition-grid">
@@ -683,7 +749,7 @@ body::after { content:''; position:fixed; inset:0; background-image:url("data:im
         <div class="meal-item-row"><div class="meal-time-badge">7:30</div><div class="meal-detail"><h5>Cena ligera</h5><p>Proteína + verduras. Pocas tortillas.</p><div class="meal-macros"><span class="meal-macro-tag">~40g proteína</span><span class="meal-macro-tag">Bajo carbs</span></div></div></div>
       </div>
     </div>
-    <div style="height:16px"></div>
+    <div class="spacer-sm"></div>
     <div class="shopping-list">
       <div class="shopping-cat"><h4>🥩 Proteínas</h4><ul><li>Pechuga de pollo</li><li>Carne molida (90/10)</li><li>Atún en agua</li><li>Huevos</li><li>Yogurt griego natural</li><li>Requesón</li><li>Sardinas en agua</li></ul></div>
       <div class="shopping-cat"><h4>🌾 Carbos</h4><ul><li>Avena en hojuelas</li><li>Arroz integral</li><li>Tortillas de maíz</li><li>Frijoles negros</li><li>Camote</li><li>Plátanos</li></ul></div>
@@ -693,7 +759,7 @@ body::after { content:''; position:fixed; inset:0; background-image:url("data:im
   </div>
 
   <!-- TIMELINE -->
-  <div class="div" style="margin-top:48px"></div>
+  <div class="sec-divider"></div>
   <div class="container">
     <div class="sec-header"><div class="sec-tag">Tu hoja de ruta</div><div class="sec-title">16 SEMANAS <span>COMPLETAS</span></div></div>
     <div class="timeline">
@@ -709,7 +775,7 @@ body::after { content:''; position:fixed; inset:0; background-image:url("data:im
   </div>
 
   <!-- TIPS -->
-  <div class="div" style="margin-top:48px"></div>
+  <div class="sec-divider"></div>
   <div class="container">
     <div class="sec-header"><div class="sec-tag">Lo que nadie te dice</div><div class="sec-title">TIPS QUE <span>IMPORTAN</span></div></div>
     <div class="tip-grid">
@@ -785,9 +851,10 @@ function loadState() {
     const saved = localStorage.getItem('troya_state');
     if (saved) {
       const s = JSON.parse(saved);
-      state.startDate = s.startDate || null;
-      state.workoutLogs = s.workoutLogs || [];
-      state.metrics = s.metrics || [];
+      state.startDate    = s.startDate    || null;
+      state.workoutLogs  = s.workoutLogs  || [];
+      state.metrics      = s.metrics      || [];
+      state.completedSets= s.completedSets|| {};
     }
   } catch(e) {}
 }
@@ -795,11 +862,20 @@ function loadState() {
 function saveState() {
   try {
     localStorage.setItem('troya_state', JSON.stringify({
-      startDate: state.startDate,
-      workoutLogs: state.workoutLogs,
-      metrics: state.metrics,
+      startDate:     state.startDate,
+      workoutLogs:   state.workoutLogs,
+      metrics:       state.metrics,
+      completedSets: state.completedSets,
     }));
   } catch(e) {}
+}
+
+function startPlan() {
+  state.startDate = new Date().toISOString();
+  saveState();
+  document.getElementById('start-plan-card').classList.remove('visible');
+  initHome();
+  showToast('🏛️ Plan iniciado. Semana 1 arrancando.');
 }
 
 // ============ NAV ============
@@ -871,8 +947,12 @@ function initHome() {
   }
   document.getElementById('stat-streak').textContent = streak;
 
-  // Week number
-  if(state.startDate) {
+  // Mostrar/ocultar card de inicio
+  const startCard = document.getElementById('start-plan-card');
+  if(!state.startDate) {
+    startCard.classList.add('visible');
+  } else {
+    startCard.classList.remove('visible');
     const diffDays = Math.floor((now - new Date(state.startDate)) / (1000*60*60*24));
     const weekNum = Math.min(16, Math.floor(diffDays/7)+1);
     document.getElementById('stat-week').textContent = weekNum;
@@ -944,7 +1024,7 @@ function renderWorkout() {
         <div class="ex-detail-row">
           <div class="ex-detail-chip"><strong>${ex.sets}</strong>series</div>
           <div class="ex-detail-chip"><strong>${ex.weight}</strong></div>
-          ${ex.rest>0?`<div class="ex-detail-chip" style="cursor:pointer" onclick="startTimer(${ex.rest})"><strong>${ex.rest}s</strong>descanso ▶</div>`:''}
+          ${ex.rest>0?`<div class="ex-detail-chip clickable" onclick="startTimer(${ex.rest})"><strong>${ex.rest}s</strong>descanso ▶</div>`:''}
         </div>
         <div class="ex-tip-text">${ex.tip}</div>
         <div class="weight-logger">
@@ -966,8 +1046,8 @@ function renderWorkout() {
         <div class="set-num">${s}</div>
         <input type="number" class="set-input" placeholder="kg" value="${saved.weight||''}" 
           onchange="saveSetData(${idx},${s},'weight',this.value)" step="0.5">
-        <input type="number" class="set-input" placeholder="reps" value="${saved.reps||''}" 
-          onchange="saveSetData(${idx},${s},'reps',this.value)" style="max-width:70px">
+        <input type="number" class="set-input input-sm" placeholder="reps" value="${saved.reps||''}"
+          onchange="saveSetData(${idx},${s},'reps',this.value)">
         <button class="set-done-btn ${saved.done?'logged':''}" onclick="logSet(${idx},${s},this)" id="setbtn-${idx}-${s}">
           <svg viewBox="0 0 24 24"><polyline points="20 6 9 20 4 15"/></svg>
         </button>
@@ -993,13 +1073,11 @@ function toggleExCheck(idx) {
     check.classList.add('done');
     card.classList.add('completed');
     showToast('✓ Ejercicio completado');
-    if(state.completedSets[key][idx] && !state.startDate) {
-      state.startDate = new Date().toISOString();
-    }
   } else {
     check.classList.remove('done');
     card.classList.remove('completed');
   }
+  saveState();
   updateWorkoutProgress();
 }
 
@@ -1008,6 +1086,7 @@ function saveSetData(exIdx, setNum, field, value) {
   if(!state.completedSets[key][exIdx+'_sets']) state.completedSets[key][exIdx+'_sets'] = {};
   if(!state.completedSets[key][exIdx+'_sets'][setNum]) state.completedSets[key][exIdx+'_sets'][setNum] = {};
   state.completedSets[key][exIdx+'_sets'][setNum][field] = value;
+  saveState();
 }
 
 function logSet(exIdx, setNum, btn) {
@@ -1016,6 +1095,7 @@ function logSet(exIdx, setNum, btn) {
   if(!state.completedSets[key][exIdx+'_sets'][setNum]) state.completedSets[key][exIdx+'_sets'][setNum] = {};
   state.completedSets[key][exIdx+'_sets'][setNum].done = true;
   btn.classList.add('logged');
+  saveState();
   showToast('✓ Serie registrada');
 }
 
@@ -1148,7 +1228,7 @@ function renderWorkoutHistory() {
         <span class="log-date">${new Date(l.date).toLocaleDateString('es-MX',{weekday:'short',day:'numeric',month:'short'})} · ${new Date(l.date).toLocaleTimeString('es-MX',{hour:'2-digit',minute:'2-digit'})}</span>
         <span class="log-badge">Fase ${l.phase}</span>
       </div>
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:4px">
+      <div class="log-entry-meta">
         <div class="log-exercises">${l.title} · ${l.completed}/${l.total} ejercicios</div>
         <button class="log-delete-btn" onclick="toggleDeleteConfirm(${l.realIndex})">Eliminar</button>
       </div>
