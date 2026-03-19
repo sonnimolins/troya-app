@@ -762,53 +762,9 @@ body::after { content:''; position:fixed; inset:0; background-image:url("data:im
 <!-- TOAST -->
 <div class="toast" id="toast"></div>
 
+<script src="data.js"></script>
 <script>
-// ============ DATA ============
-const SCHEDULE = {
-  0: { name:'DOMINGO', type:'descanso', badge:'Descanso', desc:'Recuperación total. Es parte del plan.' },
-  1: { name:'LUNES', type:'natacion', badge:'Alberca', desc:'Cardio alberca · protocolo por fase' },
-  2: { name:'MARTES', type:'fuerza', badge:'Fuerza', desc:'Pecho + Tríceps + Core' },
-  3: { name:'MIÉRCOLES', type:'fuerza', badge:'Fuerza', desc:'Espalda + Bíceps' },
-  4: { name:'JUEVES', type:'activo', badge:'Activo', desc:'Movilidad o caminata 30 min' },
-  5: { name:'VIERNES', type:'fuerza', badge:'Fuerza', desc:'Hombros + Core + HIIT' },
-  6: { name:'SÁBADO', type:'fuerza', badge:'Fuerza', desc:'Piernas + Glúteos' },
-};
-
-const WORKOUT_DATA = {
-  1: {
-    2: { title:'MARTES · PECHO + TRÍCEPS', exercises:[
-      {name:'Press banca con mancuernas',sets:'3×12',rest:90,weight:'10–14 kg c/u',tip:'Control absoluto, no uses el pecho como trampolín.'},
-      {name:'Press inclinado mancuernas',sets:'3×12',rest:90,weight:'8–12 kg c/u',tip:'Ángulo bajo. Activa el pecho superior.'},
-      {name:'Aperturas mancuernas plano',sets:'3×15',rest:75,weight:'6–8 kg c/u',tip:'Arco amplio. Siente el estiramiento.'},
-      {name:'Fondos de banco (tríceps)',sets:'3×15',rest:75,weight:'Peso corporal',tip:'Dedos hacia adelante, muñecas neutras.'},
-      {name:'Extensión tríceps polea alta',sets:'3×15',rest:60,weight:'Ligero',tip:'Codos pegados al cuerpo.'},
-      {name:'Plancha abdominal',sets:'3×20–40s',rest:60,weight:'Peso corporal',tip:'Progresa de 20 a 40 seg cada semana.'},
-    ]},
-    3: { title:'MIÉRCOLES · ESPALDA + BÍCEPS', exercises:[
-      {name:'Jalón al pecho agarre ancho',sets:'4×12',rest:90,weight:'Moderado',tip:'Pecho afuera, jala hacia la clavícula.'},
-      {name:'Remo con mancuerna unilateral',sets:'4×10 c/u',rest:90,weight:'14–18 kg',tip:'Codo al cuerpo. Aprieta la espalda arriba.'},
-      {name:'Remo en polea baja sentado',sets:'3×12',rest:75,weight:'Moderado',tip:'Espalda recta todo el movimiento.'},
-      {name:'Dominadas asistidas',sets:'3×8',rest:90,weight:'Asistido',tip:'Reduce la asistencia cada semana.'},
-      {name:'Curl bíceps con barra',sets:'3×12',rest:75,weight:'8–12 kg c/u',tip:'No balancees el cuerpo.'},
-      {name:'Curl martillo mancuernas',sets:'2×15',rest:60,weight:'8–10 kg c/u',tip:'Agarre neutro.'},
-    ]},
-    5: { title:'VIERNES · HOMBROS + CORE', exercises:[
-      {name:'Press militar mancuernas sentado',sets:'3×12',rest:90,weight:'10–14 kg c/u',tip:'No arquees la espalda baja.'},
-      {name:'Elevaciones laterales',sets:'4×15',rest:75,weight:'4–6 kg c/u',tip:'PESO LIGERO. Técnica perfecta.'},
-      {name:'Elevaciones frontales alternas',sets:'3×12',rest:75,weight:'6–8 kg c/u',tip:'Altura del ojo, no más arriba.'},
-      {name:'Pájaros deltoides posterior',sets:'3×15',rest:60,weight:'4–6 kg c/u',tip:'Inclínate 45°, aprieta la espalda alta.'},
-      {name:'Crunches / Rueda abdominal',sets:'4×15',rest:60,weight:'Peso corporal',tip:'Sem 3–4: introduce la rueda desde rodillas.'},
-      {name:'Cardio ligero (caminata/trote)',sets:'10 min',rest:0,weight:'Ritmo cómodo',tip:'Los pulmones aguantarán más cada semana.'},
-    ]},
-    6: { title:'SÁBADO · PIERNAS + GLÚTEOS', exercises:[
-      {name:'Sentadilla goblet (mancuerna)',sets:'4×12',rest:90,weight:'14–20 kg',tip:'Profundidad completa.'},
-      {name:'Prensa de piernas',sets:'3×15',rest:90,weight:'Moderado',tip:'No bloquees las rodillas arriba.'},
-      {name:'Peso muerto rumano mancuernas',sets:'4×12',rest:90,weight:'14–18 kg c/u',tip:'Espalda recta TODO el tiempo.'},
-      {name:'Zancadas estáticas split squat',sets:'3×10 c/u',rest:75,weight:'Peso corporal',tip:'Aprende el equilibrio primero.'},
-      {name:'Elevaciones de pantorrilla',sets:'4×20',rest:45,weight:'Peso corporal',tip:'Lento y completo.'},
-    ]},
-  }
-};
+// ============ STATE ============
 
 // ============ STATE ============
 let state = {
