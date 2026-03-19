@@ -529,191 +529,8 @@ body::after { content:''; position:fixed; inset:0; background-image:url("data:im
       <div class="sec-tag">Rutinas detalladas</div>
       <div class="sec-title">4 FASES,<br><span>4 NIVELES</span></div>
     </div>
-    <div class="phase-nav">
-      <button class="phase-btn active" onclick="showPlanPhase('f1',this)">Fase 1 · Sem 1–4</button>
-      <button class="phase-btn" onclick="showPlanPhase('f2',this)">Fase 2 · Sem 5–8</button>
-      <button class="phase-btn" onclick="showPlanPhase('f3',this)">Fase 3 · Sem 9–12</button>
-      <button class="phase-btn" onclick="showPlanPhase('f4',this)">Fase 4 · Sem 13–16</button>
-    </div>
-
-    <!-- FASE 1 -->
-    <div id="f1" class="phase-panel active">
-      <div class="phase-meta">
-        <div class="phase-meta-item"><label>Objetivo</label><strong>Acondicionamiento</strong></div>
-        <div class="phase-meta-item"><label>Intensidad</label><strong>60–65% de tu máximo</strong></div>
-        <div class="phase-meta-item"><label>Descanso</label><strong>90 seg entre series</strong></div>
-        <div class="phase-meta-item"><label>Cardio</label><strong>1×Alberca · 20 min</strong></div>
-      </div>
-      <div class="day-nav">
-        <button class="day-btn active" onclick="showPlanDay('f1','mar',this)">Mar · Pecho</button>
-        <button class="day-btn" onclick="showPlanDay('f1','mie',this)">Mié · Espalda</button>
-        <button class="day-btn" onclick="showPlanDay('f1','vie',this)">Vie · Hombros</button>
-        <button class="day-btn" onclick="showPlanDay('f1','sab',this)">Sáb · Piernas</button>
-      </div>
-      <div id="f1-mar" class="day-panel active">
-        <table class="ex-table"><thead><tr><th></th><th>Ejercicio</th><th>Series×Reps</th><th>Peso</th><th>Descanso</th><th>Tempo</th></tr></thead><tbody>
-          <tr><td class="ex-num-cell">01</td><td class="ex-name-cell"><div class="ex-name">Press banca con mancuernas</div><div class="ex-tip">Aprende el movimiento. Control absoluto, no uses el pecho como trampolín.</div></td><td class="ex-sets-cell">3×12</td><td class="ex-weight-cell">10–14 kg c/u</td><td class="ex-rest-cell">90 seg</td><td class="ex-tempo-cell">3-1-2</td></tr>
-          <tr><td class="ex-num-cell">02</td><td class="ex-name-cell"><div class="ex-name">Press inclinado mancuernas (30°)</div><div class="ex-tip">Ángulo bajo para empezar. Activa el pecho superior.</div></td><td class="ex-sets-cell">3×12</td><td class="ex-weight-cell">8–12 kg c/u</td><td class="ex-rest-cell">90 seg</td><td class="ex-tempo-cell">3-1-2</td></tr>
-          <tr><td class="ex-num-cell">03</td><td class="ex-name-cell"><div class="ex-name">Aperturas mancuernas plano</div><div class="ex-tip">Arco amplio, codos ligeramente flexionados. Siente el estiramiento.</div></td><td class="ex-sets-cell">3×15</td><td class="ex-weight-cell">6–8 kg c/u</td><td class="ex-rest-cell">75 seg</td><td class="ex-tempo-cell">3-0-2</td></tr>
-          <tr><td class="ex-num-cell">04</td><td class="ex-name-cell"><div class="ex-name">Fondos de banco (tríceps)</div><div class="ex-tip">Pies en el suelo. Baja hasta 90°. Dedos apuntando hacia adelante, muñecas neutras.</div></td><td class="ex-sets-cell">3×15</td><td class="ex-weight-cell">Peso corporal</td><td class="ex-rest-cell">75 seg</td><td class="ex-tempo-cell">3-1-2</td></tr>
-          <tr><td class="ex-num-cell">05</td><td class="ex-name-cell"><div class="ex-name">Extensión tríceps polea alta</div><div class="ex-tip">Codos pegados al cuerpo. No uses impulso.</div></td><td class="ex-sets-cell">3×15</td><td class="ex-weight-cell">Ligero (cable)</td><td class="ex-rest-cell">60 seg</td><td class="ex-tempo-cell">2-1-2</td></tr>
-          <tr><td class="ex-num-cell">06</td><td class="ex-name-cell"><div class="ex-name">Plancha abdominal</div><div class="ex-tip">Sem 1: 3×20 seg. Sem 4: 3×40 seg. Progresa cada semana.</div></td><td class="ex-sets-cell">3×20–40s</td><td class="ex-weight-cell">Peso corporal</td><td class="ex-rest-cell">60 seg</td><td class="ex-tempo-cell">—</td></tr>
-        </tbody></table>
-        <div class="day-note">⏱️ <strong>Tiempo total:</strong> ~40 min. 5 min calentamiento + 5 min estiramiento al final.</div>
-      </div>
-      <div id="f1-mie" class="day-panel">
-        <table class="ex-table"><thead><tr><th></th><th>Ejercicio</th><th>Series×Reps</th><th>Peso</th><th>Descanso</th><th>Tempo</th></tr></thead><tbody>
-          <tr><td class="ex-num-cell">01</td><td class="ex-name-cell"><div class="ex-name">Jalón al pecho agarre ancho</div><div class="ex-tip">El básico para construir la espalda. Pecho afuera, jala hacia la clavícula.</div></td><td class="ex-sets-cell">4×12</td><td class="ex-weight-cell">Moderado</td><td class="ex-rest-cell">90 seg</td><td class="ex-tempo-cell">2-1-3</td></tr>
-          <tr><td class="ex-num-cell">02</td><td class="ex-name-cell"><div class="ex-name">Remo con mancuerna (unilateral)</div><div class="ex-tip">Apoyo en banco. Codo al cuerpo. Aprieta espalda arriba 1 segundo.</div></td><td class="ex-sets-cell">4×10 c/u</td><td class="ex-weight-cell">14–18 kg</td><td class="ex-rest-cell">90 seg</td><td class="ex-tempo-cell">2-1-3</td></tr>
-          <tr><td class="ex-num-cell">03</td><td class="ex-name-cell"><div class="ex-name">Remo en polea baja (sentado)</div><div class="ex-tip">Espalda recta todo el movimiento. No te balancees.</div></td><td class="ex-sets-cell">3×12</td><td class="ex-weight-cell">Moderado</td><td class="ex-rest-cell">75 seg</td><td class="ex-tempo-cell">2-1-3</td></tr>
-          <tr><td class="ex-num-cell">04</td><td class="ex-name-cell"><div class="ex-name">Dominadas asistidas (máquina)</div><div class="ex-tip">Si no hay máquina, banda elástica en la barra. Trabaja esto toda la fase 1.</div></td><td class="ex-sets-cell">3×8</td><td class="ex-weight-cell">Asistido</td><td class="ex-rest-cell">90 seg</td><td class="ex-tempo-cell">3-1-2</td></tr>
-          <tr><td class="ex-num-cell">05</td><td class="ex-name-cell"><div class="ex-name">Curl bíceps con barra (o mancuernas)</div><div class="ex-tip">No balancees el cuerpo. Si lo haces, el peso está muy pesado.</div></td><td class="ex-sets-cell">3×12</td><td class="ex-weight-cell">8–12 kg c/u</td><td class="ex-rest-cell">75 seg</td><td class="ex-tempo-cell">2-1-3</td></tr>
-          <tr><td class="ex-num-cell">06</td><td class="ex-name-cell"><div class="ex-name">Curl martillo (mancuernas)</div><div class="ex-tip">Agarre neutro. Trabaja el braquial y el antebrazo también.</div></td><td class="ex-sets-cell">2×15</td><td class="ex-weight-cell">8–10 kg c/u</td><td class="ex-rest-cell">60 seg</td><td class="ex-tempo-cell">2-1-3</td></tr>
-        </tbody></table>
-        <div class="day-note">🎯 <strong>Meta fase 1:</strong> Para semana 4 debes poder hacer 8 dominadas asistidas con menos asistencia que semana 1.</div>
-      </div>
-      <div id="f1-vie" class="day-panel">
-        <table class="ex-table"><thead><tr><th></th><th>Ejercicio</th><th>Series×Reps</th><th>Peso</th><th>Descanso</th><th>Tempo</th></tr></thead><tbody>
-          <tr><td class="ex-num-cell">01</td><td class="ex-name-cell"><div class="ex-name">Press militar mancuernas (sentado)</div><div class="ex-tip">El rey de hombros. Espalda contra respaldo. No arquees la zona lumbar.</div></td><td class="ex-sets-cell">3×12</td><td class="ex-weight-cell">10–14 kg c/u</td><td class="ex-rest-cell">90 seg</td><td class="ex-tempo-cell">3-1-2</td></tr>
-          <tr><td class="ex-num-cell">02</td><td class="ex-name-cell"><div class="ex-name">Elevaciones laterales</div><div class="ex-tip">PESO LIGERO siempre. Pulgares ligeramente hacia abajo. Lento a bajar.</div></td><td class="ex-sets-cell">4×15</td><td class="ex-weight-cell">4–6 kg c/u</td><td class="ex-rest-cell">75 seg</td><td class="ex-tempo-cell">2-1-3</td></tr>
-          <tr><td class="ex-num-cell">03</td><td class="ex-name-cell"><div class="ex-name">Elevaciones frontales alternas</div><div class="ex-tip">Un brazo a la vez. Llega a la altura del ojo, no más arriba.</div></td><td class="ex-sets-cell">3×12</td><td class="ex-weight-cell">6–8 kg c/u</td><td class="ex-rest-cell">75 seg</td><td class="ex-tempo-cell">2-1-2</td></tr>
-          <tr><td class="ex-num-cell">04</td><td class="ex-name-cell"><div class="ex-name">Pájaros (deltoides posterior)</div><div class="ex-tip">Inclínate 45°, codos semiflexionados, aprieta la espalda alta.</div></td><td class="ex-sets-cell">3×15</td><td class="ex-weight-cell">4–6 kg c/u</td><td class="ex-rest-cell">60 seg</td><td class="ex-tempo-cell">2-1-3</td></tr>
-          <tr><td class="ex-num-cell">05</td><td class="ex-name-cell"><div class="ex-name">Crunches o rueda abdominal</div><div class="ex-tip">Crunches si aún no aguantas la rueda. Sem 3–4 introduce la rueda de rodillas.</div></td><td class="ex-sets-cell">4×15</td><td class="ex-weight-cell">Peso corporal</td><td class="ex-rest-cell">60 seg</td><td class="ex-tempo-cell">2-1-2</td></tr>
-          <tr><td class="ex-num-cell">06</td><td class="ex-name-cell"><div class="ex-name">Caminata (sem 1–2) / Trote suave 10 min (sem 3–4)</div><div class="ex-tip">Termina el viernes con cardio ligero. Los pulmones aguantarán más cada semana.</div></td><td class="ex-sets-cell">10 min</td><td class="ex-weight-cell">Ritmo cómodo</td><td class="ex-rest-cell">—</td><td class="ex-tempo-cell">—</td></tr>
-        </tbody></table>
-        <div class="day-note">💡 <strong>Truco elevaciones:</strong> Si te duele el trapecio y no el hombro lateral, baja el peso. La técnica vale más que el ego.</div>
-      </div>
-      <div id="f1-sab" class="day-panel">
-        <table class="ex-table"><thead><tr><th></th><th>Ejercicio</th><th>Series×Reps</th><th>Peso</th><th>Descanso</th><th>Tempo</th></tr></thead><tbody>
-          <tr><td class="ex-num-cell">01</td><td class="ex-name-cell"><div class="ex-name">Sentadilla goblet (mancuerna al pecho)</div><div class="ex-tip">Perfecta para aprender la sentadilla. Profundidad completa.</div></td><td class="ex-sets-cell">4×12</td><td class="ex-weight-cell">14–20 kg</td><td class="ex-rest-cell">90 seg</td><td class="ex-tempo-cell">3-1-2</td></tr>
-          <tr><td class="ex-num-cell">02</td><td class="ex-name-cell"><div class="ex-name">Prensa de piernas</div><div class="ex-tip">Pies al ancho de hombros. No bloquees las rodillas arriba.</div></td><td class="ex-sets-cell">3×15</td><td class="ex-weight-cell">Moderado</td><td class="ex-rest-cell">90 seg</td><td class="ex-tempo-cell">3-1-2</td></tr>
-          <tr><td class="ex-num-cell">03</td><td class="ex-name-cell"><div class="ex-name">Peso muerto rumano mancuernas</div><div class="ex-tip">Espalda recta TODO el tiempo. Caderas atrás, no abajo. Siente el femoral.</div></td><td class="ex-sets-cell">4×12</td><td class="ex-weight-cell">14–18 kg c/u</td><td class="ex-rest-cell">90 seg</td><td class="ex-tempo-cell">3-1-2</td></tr>
-          <tr><td class="ex-num-cell">04</td><td class="ex-name-cell"><div class="ex-name">Zancadas estáticas (split squat)</div><div class="ex-tip">Más fácil que zancadas caminando. Aprende el equilibrio primero.</div></td><td class="ex-sets-cell">3×10 c/u</td><td class="ex-weight-cell">Peso corporal</td><td class="ex-rest-cell">75 seg</td><td class="ex-tempo-cell">3-1-2</td></tr>
-          <tr><td class="ex-num-cell">05</td><td class="ex-name-cell"><div class="ex-name">Elevaciones de pantorrilla de pie</div><div class="ex-tip">Lento y completo. Las pantorrillas necesitan volumen.</div></td><td class="ex-sets-cell">4×20</td><td class="ex-weight-cell">Peso corporal</td><td class="ex-rest-cell">45 seg</td><td class="ex-tempo-cell">2-2-2</td></tr>
-        </tbody></table>
-        <div class="day-note">🦵 <strong>No ignores piernas.</strong> Son el 70% de tu masa muscular. La sentadilla pesada libera más testosterona que cualquier otro ejercicio.</div>
-      </div>
-    </div>
-
-    <!-- FASE 2 -->
-    <div id="f2" class="phase-panel">
-      <div class="phase-meta">
-        <div class="phase-meta-item"><label>Objetivo</label><strong>Hipertrofia base</strong></div>
-        <div class="phase-meta-item"><label>Intensidad</label><strong>70–75% de tu máximo</strong></div>
-        <div class="phase-meta-item"><label>Descanso</label><strong>75 seg entre series</strong></div>
-        <div class="phase-meta-item"><label>Cardio</label><strong>Alberca 30 min + HIIT viernes</strong></div>
-      </div>
-      <div class="day-nav">
-        <button class="day-btn active" onclick="showPlanDay('f2','mar',this)">Mar · Pecho</button>
-        <button class="day-btn" onclick="showPlanDay('f2','mie',this)">Mié · Espalda</button>
-        <button class="day-btn" onclick="showPlanDay('f2','vie',this)">Vie · Hombros</button>
-        <button class="day-btn" onclick="showPlanDay('f2','sab',this)">Sáb · Piernas</button>
-      </div>
-      <div id="f2-mar" class="day-panel active"><table class="ex-table"><thead><tr><th></th><th>Ejercicio</th><th>Series×Reps</th><th>Peso</th><th>Descanso</th><th>Tempo</th></tr></thead><tbody>
-        <tr><td class="ex-num-cell">01</td><td class="ex-name-cell"><div class="ex-name">Press banca con barra</div><div class="ex-tip">5 puntos de contacto: cabeza, hombros, glúteos, pies, espalda baja arqueada leve.</div></td><td class="ex-sets-cell">4×10</td><td class="ex-weight-cell">Barra+10–20kg</td><td class="ex-rest-cell">75 seg</td><td class="ex-tempo-cell">3-1-2</td></tr>
-        <tr><td class="ex-num-cell">02</td><td class="ex-name-cell"><div class="ex-name">Press inclinado con barra (30°)</div><div class="ex-tip">Agarre ligeramente más ancho que hombros. Baja a la clavícula alta.</div></td><td class="ex-sets-cell">3×10</td><td class="ex-weight-cell">Barra+8–15kg</td><td class="ex-rest-cell">75 seg</td><td class="ex-tempo-cell">3-1-2</td></tr>
-        <tr><td class="ex-num-cell">03</td><td class="ex-name-cell"><div class="ex-name">Aperturas en polea (cable crossover)</div><div class="ex-tip">Si no hay poleas cruzadas, usa mancuernas en banco.</div></td><td class="ex-sets-cell">3×12</td><td class="ex-weight-cell">Ligero</td><td class="ex-rest-cell">60 seg</td><td class="ex-tempo-cell">3-1-2</td></tr>
-        <tr><td class="ex-num-cell">04</td><td class="ex-name-cell"><div class="ex-name">Fondos en paralelas (peso corporal)</div><div class="ex-tip">Inclínate ligeramente hacia adelante para activar más el pecho.</div></td><td class="ex-sets-cell">3×10–12</td><td class="ex-weight-cell">Peso corporal</td><td class="ex-rest-cell">75 seg</td><td class="ex-tempo-cell">3-1-2</td></tr>
-        <tr><td class="ex-num-cell">05</td><td class="ex-name-cell"><div class="ex-name">Press cerrado barra (tríceps)</div><div class="ex-tip">Agarre al ancho de hombros. Codos pegados al cuerpo.</div></td><td class="ex-sets-cell">3×12</td><td class="ex-weight-cell">Barra+5–10kg</td><td class="ex-rest-cell">60 seg</td><td class="ex-tempo-cell">3-1-2</td></tr>
-        <tr><td class="ex-num-cell">06</td><td class="ex-name-cell"><div class="ex-name">Rueda abdominal desde rodillas</div><div class="ex-tip">Llega hasta que el cuerpo quede casi horizontal.</div></td><td class="ex-sets-cell">4×12</td><td class="ex-weight-cell">Peso corporal</td><td class="ex-rest-cell">60 seg</td><td class="ex-tempo-cell">3-0-2</td></tr>
-      </tbody></table><div class="day-note">📈 <strong>Progresión:</strong> Sube 2.5 kg cada semana si completaste todas las reps con buena forma.</div></div>
-      <div id="f2-mie" class="day-panel"><table class="ex-table"><thead><tr><th></th><th>Ejercicio</th><th>Series×Reps</th><th>Peso</th><th>Descanso</th><th>Tempo</th></tr></thead><tbody>
-        <tr><td class="ex-num-cell">01</td><td class="ex-name-cell"><div class="ex-name">Peso muerto convencional (barra)</div><div class="ex-tip">El rey. Barra sobre el empeine, espalda recta, empuja el suelo.</div></td><td class="ex-sets-cell">4×8</td><td class="ex-weight-cell">Barra+20–40kg</td><td class="ex-rest-cell">120 seg</td><td class="ex-tempo-cell">2-1-2</td></tr>
-        <tr><td class="ex-num-cell">02</td><td class="ex-name-cell"><div class="ex-name">Jalón agarre supino (palmas hacia ti)</div><div class="ex-tip">Este agarre trabaja más el bíceps y dorsal bajo.</div></td><td class="ex-sets-cell">4×10</td><td class="ex-weight-cell">Moderado-alto</td><td class="ex-rest-cell">75 seg</td><td class="ex-tempo-cell">2-1-3</td></tr>
-        <tr><td class="ex-num-cell">03</td><td class="ex-name-cell"><div class="ex-name">Remo con barra (pendlay o inclinado)</div><div class="ex-tip">Cuerpo a 45°, barra a la zona del ombligo.</div></td><td class="ex-sets-cell">4×10</td><td class="ex-weight-cell">Barra+15–25kg</td><td class="ex-rest-cell">75 seg</td><td class="ex-tempo-cell">2-1-3</td></tr>
-        <tr><td class="ex-num-cell">04</td><td class="ex-name-cell"><div class="ex-name">Dominadas asistidas (menos asistencia)</div><div class="ex-tip">Goal al final de fase 2: 3 dominadas sin ayuda.</div></td><td class="ex-sets-cell">4×8</td><td class="ex-weight-cell">Menos asistencia</td><td class="ex-rest-cell">90 seg</td><td class="ex-tempo-cell">3-1-2</td></tr>
-        <tr><td class="ex-num-cell">05</td><td class="ex-name-cell"><div class="ex-name">Curl predicador (o concentrado)</div><div class="ex-tip">Aísla completamente el bíceps. Sin trampa posible.</div></td><td class="ex-sets-cell">3×12</td><td class="ex-weight-cell">8–12 kg c/u</td><td class="ex-rest-cell">60 seg</td><td class="ex-tempo-cell">2-1-3</td></tr>
-      </tbody></table><div class="day-note">💪 <strong>El peso muerto es el ejercicio más importante del plan.</strong> Tómate 2 semanas aprendiendo la técnica antes de subir peso.</div></div>
-      <div id="f2-vie" class="day-panel"><table class="ex-table"><thead><tr><th></th><th>Ejercicio</th><th>Series×Reps</th><th>Peso</th><th>Descanso</th><th>Tempo</th></tr></thead><tbody>
-        <tr><td class="ex-num-cell">01</td><td class="ex-name-cell"><div class="ex-name">Press militar con barra (de pie)</div><div class="ex-tip">Core apretado. No arquees la espalda baja.</div></td><td class="ex-sets-cell">4×10</td><td class="ex-weight-cell">Barra+10–20kg</td><td class="ex-rest-cell">90 seg</td><td class="ex-tempo-cell">3-1-2</td></tr>
-        <tr><td class="ex-num-cell">02</td><td class="ex-name-cell"><div class="ex-name">Elevaciones laterales (+peso vs F1)</div><div class="ex-tip">+2 kg vs fase 1. El ancho de hombros define el torso de guerrero.</div></td><td class="ex-sets-cell">4×12</td><td class="ex-weight-cell">6–8 kg c/u</td><td class="ex-rest-cell">60 seg</td><td class="ex-tempo-cell">2-1-3</td></tr>
-        <tr><td class="ex-num-cell">03</td><td class="ex-name-cell"><div class="ex-name">Face pulls (polea alta con cuerda)</div><div class="ex-tip">Hala hacia tu cara, codos altos. Previene lesiones de hombro.</div></td><td class="ex-sets-cell">3×15</td><td class="ex-weight-cell">Ligero</td><td class="ex-rest-cell">60 seg</td><td class="ex-tempo-cell">2-1-3</td></tr>
-        <tr><td class="ex-num-cell">04</td><td class="ex-name-cell"><div class="ex-name">Arnold press mancuernas</div><div class="ex-tip">Rotación que trabaja todas las cabezas del deltoides.</div></td><td class="ex-sets-cell">3×12</td><td class="ex-weight-cell">10–14 kg c/u</td><td class="ex-rest-cell">75 seg</td><td class="ex-tempo-cell">3-1-2</td></tr>
-        <tr><td class="ex-num-cell">05</td><td class="ex-name-cell"><div class="ex-name">HIIT Caminadora 20 min</div><div class="ex-tip">Sem 5–6: 30 seg sprint/90 seg caminar ×8. Sem 7–8: 30 seg sprint/60 seg caminar ×10.</div></td><td class="ex-sets-cell">20 min</td><td class="ex-weight-cell">Sprint 12–14 km/h</td><td class="ex-rest-cell">—</td><td class="ex-tempo-cell">—</td></tr>
-        <tr><td class="ex-num-cell">06</td><td class="ex-name-cell"><div class="ex-name">Rueda abdominal de pie (parcial)</div><div class="ex-tip">Desde de pie pero solo baja 60% del recorrido al principio.</div></td><td class="ex-sets-cell">3×10</td><td class="ex-weight-cell">Peso corporal</td><td class="ex-rest-cell">75 seg</td><td class="ex-tempo-cell">3-0-2</td></tr>
-      </tbody></table><div class="day-note">🔥 <strong>El HIIT de viernes es nuevo en fase 2.</strong> Si no puedes respirar bien, reduce el sprint a 20 seg.</div></div>
-      <div id="f2-sab" class="day-panel"><table class="ex-table"><thead><tr><th></th><th>Ejercicio</th><th>Series×Reps</th><th>Peso</th><th>Descanso</th><th>Tempo</th></tr></thead><tbody>
-        <tr><td class="ex-num-cell">01</td><td class="ex-name-cell"><div class="ex-name">Sentadilla con barra (high bar)</div><div class="ex-tip">Empieza con barra sola o muy poco peso. La técnica es sagrada.</div></td><td class="ex-sets-cell">4×10</td><td class="ex-weight-cell">Barra+10–20kg</td><td class="ex-rest-cell">120 seg</td><td class="ex-tempo-cell">3-1-2</td></tr>
-        <tr><td class="ex-num-cell">02</td><td class="ex-name-cell"><div class="ex-name">Prensa de piernas (mayor peso)</div><div class="ex-tip">+10% de peso vs fase 1 si completaste todas las reps.</div></td><td class="ex-sets-cell">3×12</td><td class="ex-weight-cell">+10% vs F1</td><td class="ex-rest-cell">90 seg</td><td class="ex-tempo-cell">3-1-2</td></tr>
-        <tr><td class="ex-num-cell">03</td><td class="ex-name-cell"><div class="ex-name">Peso muerto rumano con barra</div><div class="ex-tip">Más carga. Sientes el estiramiento en el femoral completo.</div></td><td class="ex-sets-cell">4×10</td><td class="ex-weight-cell">Barra+20–35kg</td><td class="ex-rest-cell">90 seg</td><td class="ex-tempo-cell">3-1-2</td></tr>
-        <tr><td class="ex-num-cell">04</td><td class="ex-name-cell"><div class="ex-name">Zancadas caminando (con mancuernas)</div><div class="ex-tip">Mancuernas a los costados. Por el gym entero.</div></td><td class="ex-sets-cell">3×12 c/u</td><td class="ex-weight-cell">8–12 kg c/u</td><td class="ex-rest-cell">75 seg</td><td class="ex-tempo-cell">2-1-2</td></tr>
-        <tr><td class="ex-num-cell">05</td><td class="ex-name-cell"><div class="ex-name">Curl femoral en máquina</div><div class="ex-tip">Equilibra cuádriceps vs femoral. Esencial para rodillas sanas.</div></td><td class="ex-sets-cell">3×12</td><td class="ex-weight-cell">Moderado</td><td class="ex-rest-cell">75 seg</td><td class="ex-tempo-cell">2-1-3</td></tr>
-      </tbody></table></div>
-    </div>
-
-    <!-- FASE 3 -->
-    <div id="f3" class="phase-panel">
-      <div class="phase-meta">
-        <div class="phase-meta-item"><label>Objetivo</label><strong>Fuerza + Definición</strong></div>
-        <div class="phase-meta-item"><label>Intensidad</label><strong>75–82% · Superseries</strong></div>
-        <div class="phase-meta-item"><label>Descanso</label><strong>60 seg (superseries)</strong></div>
-        <div class="phase-meta-item"><label>Cardio</label><strong>Alberca HIIT 35 min + Viernes HIIT</strong></div>
-      </div>
-      <div class="day-nav">
-        <button class="day-btn active" onclick="showPlanDay('f3','info',this)">Intro Fase 3</button>
-        <button class="day-btn" onclick="showPlanDay('f3','mar',this)">Mar · Push</button>
-        <button class="day-btn" onclick="showPlanDay('f3','mie',this)">Mié · Pull</button>
-        <button class="day-btn" onclick="showPlanDay('f3','sab',this)">Sáb · Piernas</button>
-      </div>
-      <div id="f3-info" class="day-panel active">
-        <div class="phase-info-panel">
-          <h3>SUPERSERIES: EL CAMBIO</h3>
-          <p>En fase 3 introduces las <strong>superseries</strong>: dos ejercicios sin descanso. Más intensidad, más quema, menos tiempo.</p>
-          <p>Meta de la fase: <strong>5 dominadas sin asistencia</strong>.</p>
-        </div>
-        <div class="day-note">⚡ <strong>Superserie:</strong> Ejercicio A → SIN DESCANSO → Ejercicio B → Descansa 75 seg → repite.</div>
-      </div>
-      <div id="f3-mar" class="day-panel"><table class="ex-table"><thead><tr><th></th><th>Ejercicio (A+B = Superserie)</th><th>Series×Reps</th><th>Peso</th><th>Descanso</th><th></th></tr></thead><tbody>
-        <tr><td class="ex-num-cell ex-num-gold">A1</td><td class="ex-name-cell"><div class="ex-name">Press banca barra — pesado</div><div class="ex-tip">SUPERSERIE con A2. Sin descanso entre A1 y A2.</div></td><td class="ex-sets-cell">4×8</td><td class="ex-weight-cell">+10% vs F2</td><td class="ex-rest-cell">75s tras A2</td><td></td></tr>
-        <tr><td class="ex-num-cell ex-num-gold">A2</td><td class="ex-name-cell"><div class="ex-name">Aperturas en banco plano</div><div class="ex-tip">Inmediatamente después del press.</div></td><td class="ex-sets-cell">4×12</td><td class="ex-weight-cell">Moderado</td><td class="ex-rest-cell">75 seg</td><td></td></tr>
-        <tr><td class="ex-num-cell ex-num-blue">B1</td><td class="ex-name-cell"><div class="ex-name">Press inclinado barra</div><div class="ex-tip">SUPERSERIE con B2.</div></td><td class="ex-sets-cell">3×8</td><td class="ex-weight-cell">Moderado-alto</td><td class="ex-rest-cell">75s tras B2</td><td></td></tr>
-        <tr><td class="ex-num-cell ex-num-blue">B2</td><td class="ex-name-cell"><div class="ex-name">Fondos en paralelas (lastradas si puedes)</div><div class="ex-tip">Si ya haces 15 fondos fácil, añade un disco entre las piernas.</div></td><td class="ex-sets-cell">3×10–12</td><td class="ex-weight-cell">+Lastre opcional</td><td class="ex-rest-cell">75 seg</td><td></td></tr>
-        <tr><td class="ex-num-cell ex-num-ember">C1</td><td class="ex-name-cell"><div class="ex-name">Press cerrado barra (tríceps)</div><div class="ex-tip">SUPERSERIE con C2.</div></td><td class="ex-sets-cell">3×10</td><td class="ex-weight-cell">Moderado</td><td class="ex-rest-cell">60s tras C2</td><td></td></tr>
-        <tr><td class="ex-num-cell ex-num-ember">C2</td><td class="ex-name-cell"><div class="ex-name">Extensión tríceps sobre cabeza</div><div class="ex-tip">Mancuerna con dos manos. Codos al frente, no abran.</div></td><td class="ex-sets-cell">3×12</td><td class="ex-weight-cell">10–14 kg</td><td class="ex-rest-cell">60 seg</td><td></td></tr>
-      </tbody></table></div>
-      <div id="f3-mie" class="day-panel"><table class="ex-table"><thead><tr><th></th><th>Ejercicio</th><th>Series×Reps</th><th>Peso</th><th>Descanso</th><th></th></tr></thead><tbody>
-        <tr><td class="ex-num-cell">A</td><td class="ex-name-cell"><div class="ex-name">Peso muerto convencional — fuerza pura</div><div class="ex-tip">No en superserie. Máxima concentración.</div></td><td class="ex-sets-cell">4×6</td><td class="ex-weight-cell">+15% vs F2</td><td class="ex-rest-cell">120 seg</td><td></td></tr>
-        <tr><td class="ex-num-cell ex-num-gold">B1</td><td class="ex-name-cell"><div class="ex-name">Dominadas sin asistencia (o mínima)</div><div class="ex-tip">El objetivo de esta fase. Si no puedes, dominadas negativas (solo la bajada).</div></td><td class="ex-sets-cell">4×máx</td><td class="ex-weight-cell">Peso corporal</td><td class="ex-rest-cell">90s tras B2</td><td></td></tr>
-        <tr><td class="ex-num-cell ex-num-gold">B2</td><td class="ex-name-cell"><div class="ex-name">Remo con barra (pesado)</div><div class="ex-tip">SUPERSERIE con B1.</div></td><td class="ex-sets-cell">4×8</td><td class="ex-weight-cell">+10% vs F2</td><td class="ex-rest-cell">90 seg</td><td></td></tr>
-        <tr><td class="ex-num-cell ex-num-blue">C1</td><td class="ex-name-cell"><div class="ex-name">Jalón agarre estrecho (neutro)</div><div class="ex-tip">SUPERSERIE con C2.</div></td><td class="ex-sets-cell">3×10</td><td class="ex-weight-cell">Moderado-alto</td><td class="ex-rest-cell">60s tras C2</td><td></td></tr>
-        <tr><td class="ex-num-cell ex-num-blue">C2</td><td class="ex-name-cell"><div class="ex-name">Curl bíceps con barra (21s)</div><div class="ex-tip">7 reps mitad inferior + 7 mitad superior + 7 completas.</div></td><td class="ex-sets-cell">3×21</td><td class="ex-weight-cell">Ligero-moderado</td><td class="ex-rest-cell">60 seg</td><td></td></tr>
-      </tbody></table></div>
-      <div id="f3-sab" class="day-panel"><table class="ex-table"><thead><tr><th></th><th>Ejercicio</th><th>Series×Reps</th><th>Peso</th><th>Descanso</th><th></th></tr></thead><tbody>
-        <tr><td class="ex-num-cell">01</td><td class="ex-name-cell"><div class="ex-name">Sentadilla pesada (5 reps)</div><div class="ex-tip">Semanas de fuerza real. 5 reps pesadas.</div></td><td class="ex-sets-cell">5×5</td><td class="ex-weight-cell">+20% vs F2</td><td class="ex-rest-cell">150 seg</td><td></td></tr>
-        <tr><td class="ex-num-cell">02</td><td class="ex-name-cell"><div class="ex-name">Peso muerto rumano barra (pesado)</div><div class="ex-tip">Más carga. Femoral completo.</div></td><td class="ex-sets-cell">4×8</td><td class="ex-weight-cell">+15% vs F2</td><td class="ex-rest-cell">90 seg</td><td></td></tr>
-        <tr><td class="ex-num-cell">03</td><td class="ex-name-cell"><div class="ex-name">Sentadilla búlgara (pie trasero elevado)</div><div class="ex-tip">Una pierna. Pie trasero en banco. Construye equilibrio y glúteo.</div></td><td class="ex-sets-cell">3×10 c/u</td><td class="ex-weight-cell">10–16 kg c/u</td><td class="ex-rest-cell">90 seg</td><td></td></tr>
-        <tr><td class="ex-num-cell ex-num-gold">A1</td><td class="ex-name-cell"><div class="ex-name">Extensión cuádriceps en máquina</div><div class="ex-tip">SUPERSERIE con curl femoral.</div></td><td class="ex-sets-cell">3×15</td><td class="ex-weight-cell">Moderado</td><td class="ex-rest-cell">60s tras A2</td><td></td></tr>
-        <tr><td class="ex-num-cell ex-num-gold">A2</td><td class="ex-name-cell"><div class="ex-name">Curl femoral en máquina</div><div class="ex-tip">SUPERSERIE con extensión. Quad vs femoral back-to-back.</div></td><td class="ex-sets-cell">3×15</td><td class="ex-weight-cell">Moderado</td><td class="ex-rest-cell">60 seg</td><td></td></tr>
-      </tbody></table></div>
-    </div>
-
-    <!-- FASE 4 -->
-    <div id="f4" class="phase-panel">
-      <div class="phase-meta">
-        <div class="phase-meta-item"><label>Objetivo</label><strong>Modo Troya Final</strong></div>
-        <div class="phase-meta-item"><label>Intensidad</label><strong>80–90% · Tri-sets</strong></div>
-        <div class="phase-meta-item"><label>Descanso</label><strong>45–60 seg</strong></div>
-        <div class="phase-meta-item"><label>Cardio</label><strong>Alberca HIIT + 2× cardio adicional</strong></div>
-      </div>
-      <div class="day-nav">
-        <button class="day-btn active" onclick="showPlanDay('f4','info',this)">Overview</button>
-        <button class="day-btn" onclick="showPlanDay('f4','full',this)">Rutina completa</button>
-      </div>
-      <div id="f4-info" class="day-panel active">
-        <div class="phase-info-panel">
-          <h3>SEMANA 13–16: TODO O NADA</h3>
-          <p>Introduces <strong>tri-sets</strong> (tres ejercicios sin descanso). Cardio sube a 3× semana. Carbos bajan 15%.</p>
-          <p><strong>Marcadores semana 16:</strong> 8–10 dominadas · Sentadilla barra+40kg · Peso muerto barra+60kg · 500m alberca sin parar.</p>
-        </div>
-        <div class="day-note">⚠️ <strong>Importante:</strong> Si sientes dolor articular (no agujetas), reduce el peso al 80% y sube reps. No te lesiones en la recta final.</div>
-      </div>
-      <div id="f4-full" class="day-panel"><table class="ex-table"><thead><tr><th></th><th>Bloque (Tri-set = A1+A2+A3)</th><th>Formato</th><th>Intensidad</th><th>Descanso</th><th></th></tr></thead><tbody>
-        <tr><td class="ex-num-cell ex-num-gold">PUSH</td><td class="ex-name-cell"><div class="ex-name">A1: Press banca · A2: Press inclinado · A3: Aperturas</div><div class="ex-tip">Tri-set completo de pecho. Sin descanso entre los tres. 90 seg al final del tri-set.</div></td><td class="ex-sets-cell">4×8/10/12</td><td class="ex-weight-cell">Máximo tolerable</td><td class="ex-rest-cell">90 seg</td><td></td></tr>
-        <tr><td class="ex-num-cell ex-num-blue">PULL</td><td class="ex-name-cell"><div class="ex-name">B1: Peso muerto (solo) · B2: Dominadas · B3: Remo barra</div><div class="ex-tip">Peso muerto NO en tri-set, va solo. B2+B3 son superserie.</div></td><td class="ex-sets-cell">4×5/4×máx/4×8</td><td class="ex-weight-cell">Máximo tolerable</td><td class="ex-rest-cell">90–120 seg</td><td></td></tr>
-        <tr><td class="ex-num-cell ex-num-ember">LEGS</td><td class="ex-name-cell"><div class="ex-name">C1: Sentadilla pesada (solo) · C2: RDL barra · C3: Búlgara</div><div class="ex-tip">C1 solo (fuerza). C2+C3 como superserie.</div></td><td class="ex-sets-cell">5×5/4×8/3×10</td><td class="ex-weight-cell">Máximo tolerable</td><td class="ex-rest-cell">120–150 seg</td><td></td></tr>
-        <tr><td class="ex-num-cell ex-num-green">CARDIO</td><td class="ex-name-cell"><div class="ex-name">Lun: Alberca HIIT 35 min · Mar: Caminata inclinada 20 min · Vie: HIIT caminadora 25 min</div><div class="ex-tip">Tres sesiones de cardio en fase 4. La combinación fuerza + cardio define el físico final.</div></td><td class="ex-sets-cell">3×/sem</td><td class="ex-weight-cell">Alta</td><td class="ex-rest-cell">—</td><td></td></tr>
-      </tbody></table></div>
-    </div>
+    <div id="plan-phase-nav" class="phase-nav"></div>
+    <div id="plan-phases"></div>
   </div>
 
   <!-- CARDIO -->
@@ -1281,15 +1098,104 @@ function renderChart(svgId, data, label) {
   `;
 }
 
-// ============ PLAN PAGE TABS ============
+// ============ PLAN PAGE ============
+function renderPlan() {
+  const nav    = document.getElementById('plan-phase-nav');
+  const panels = document.getElementById('plan-phases');
+  nav.innerHTML = '';
+  panels.innerHTML = '';
+
+  [1, 2, 3, 4].forEach((phaseNum, i) => {
+    const phase   = WORKOUT_DATA[phaseNum];
+    const phaseId = 'f' + phaseNum;
+
+    // Nav button
+    const btn = document.createElement('button');
+    btn.className = 'phase-btn' + (i === 0 ? ' active' : '');
+    btn.textContent = phase.phaseLabel;
+    btn.onclick = function() { showPlanPhase(phaseId, this); };
+    nav.appendChild(btn);
+
+    // Phase panel
+    const panel = document.createElement('div');
+    panel.id = phaseId;
+    panel.className = 'phase-panel' + (i === 0 ? ' active' : '');
+
+    // Phase metadata
+    panel.innerHTML = `<div class="phase-meta">${
+      phase.phaseMeta.map(([label, val]) =>
+        `<div class="phase-meta-item"><label>${label}</label><strong>${val}</strong></div>`
+      ).join('')
+    }</div>`;
+
+    // Build ordered list of day keys: intro first (if any), then numeric days
+    const dayKeys = [
+      ...(phase.intro ? ['intro'] : []),
+      ...Object.keys(phase).filter(k => Number.isInteger(+k)).sort((a,b) => +a - +b),
+    ];
+
+    // Day nav
+    const dayNav = document.createElement('div');
+    dayNav.className = 'day-nav';
+    dayKeys.forEach((dayKey, j) => {
+      const d = dayKey === 'intro' ? phase.intro : phase[dayKey];
+      const dayBtn = document.createElement('button');
+      dayBtn.className = 'day-btn' + (j === 0 ? ' active' : '');
+      dayBtn.textContent = d.label;
+      dayBtn.onclick = function() { showPlanDay(phaseId, dayKey, this); };
+      dayNav.appendChild(dayBtn);
+    });
+    panel.appendChild(dayNav);
+
+    // Day panels
+    dayKeys.forEach((dayKey, j) => {
+      const d = dayKey === 'intro' ? phase.intro : phase[dayKey];
+      const dayPanel = document.createElement('div');
+      dayPanel.id = phaseId + '-' + dayKey;
+      dayPanel.className = 'day-panel' + (j === 0 ? ' active' : '');
+
+      if (d.isIntro) {
+        dayPanel.innerHTML = `
+          <div class="phase-info-panel">
+            <h3>${d.title}</h3>
+            ${d.paragraphs.map(p => `<p>${p}</p>`).join('')}
+          </div>
+          <div class="day-note">${d.note}</div>`;
+      } else {
+        dayPanel.innerHTML = buildPlanTable(d.exercises) + (d.note ? `<div class="day-note">${d.note}</div>` : '');
+      }
+      panel.appendChild(dayPanel);
+    });
+
+    panels.appendChild(panel);
+  });
+}
+
+function buildPlanTable(exercises) {
+  const rows = exercises.map((ex, i) => {
+    const numLabel  = ex.label || String(i + 1).padStart(2, '0');
+    const colorClass = ex.color ? ` ex-num-${ex.color}` : '';
+    const restStr   = ex.rest > 0 ? ex.rest + 's' : '—';
+    return `<tr>
+      <td class="ex-num-cell${colorClass}">${numLabel}</td>
+      <td class="ex-name-cell"><div class="ex-name">${ex.name}</div><div class="ex-tip">${ex.tip}</div></td>
+      <td class="ex-sets-cell">${ex.sets}</td>
+      <td class="ex-weight-cell">${ex.weight}</td>
+      <td class="ex-rest-cell">${restStr}</td>
+      <td class="ex-tempo-cell">${ex.tempo || '—'}</td>
+    </tr>`;
+  }).join('');
+  return `<table class="ex-table">
+    <thead><tr><th></th><th>Ejercicio</th><th>Series×Reps</th><th>Peso</th><th>Descanso</th><th>Tempo</th></tr></thead>
+    <tbody>${rows}</tbody>
+  </table>`;
+}
+
 function showPlanPhase(id, btn) {
   document.querySelectorAll('#page-plan .phase-panel').forEach(p => p.classList.remove('active'));
   document.querySelectorAll('#page-plan .phase-btn').forEach(b => b.classList.remove('active'));
   document.getElementById(id).classList.add('active');
   btn.classList.add('active');
-  const panel = document.getElementById(id);
-  panel.querySelectorAll('.day-panel').forEach((p,i) => p.classList.toggle('active', i===0));
-  panel.querySelectorAll('.day-btn').forEach((b,i) => b.classList.toggle('active', i===0));
 }
 
 function showPlanDay(phase, day, btn) {
@@ -1311,6 +1217,7 @@ function showToast(msg) {
 // ============ INIT ============
 loadState();
 initHome();
+renderPlan();
 selectPhase(1, document.querySelector('#page-workout .sel-btn'));
 
 // Init day selector on workout page
